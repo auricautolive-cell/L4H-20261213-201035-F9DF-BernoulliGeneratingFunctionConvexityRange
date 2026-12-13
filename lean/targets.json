@@ -9,5 +9,34 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-201035-F9DF-BernoulliGeneratingFunctionConvexityRange",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "0162cc5ddd3f7d8a69da0ec7f4cbe5809bada0d9749a9fbc2f6c75fbe0642e06",
+      "source": {
+        "revision": "4a1611e2fa385e6b8e8490711206b31283ad69a4",
+        "path": "README.md",
+        "sha256": "124988be52b6439618cc806e5c292b4adb18cd012afef3f3daf57fc7fcd3232f",
+        "authors": [
+          "Feng Qi",
+          "Bai-Ni Guo"
+        ],
+        "locator": "arXiv:2001.02175v1, Section 1, page 4, third question. Theorem 3.1, pages 4–5, and the equivalence at the end of page 6.",
+        "prior_credit": "Feng Qi and Bai-Ni Guo posed the third question and proved the full convexity classification in the same version, in the proof of Theorem 3.1."
+      },
+      "reading": {
+        "en": {
+          "statement": "Determine the complete range of real exponents $\\alpha$ for which $t\\mapsto t^\\alpha H(1/t)$ is convex on $(0,\\infty)$. Show that\n\n$$\nt\\mapsto t^\\alpha H(1/t)\\text{ is convex on }(0,\\infty)\n\\quad\\Longleftrightarrow\\quad\n\\alpha\\ge 1.\n$$\n\nThus the largest range is $[1,\\infty)$.",
+          "title": "Exact Convexity Range of the Reciprocal-Argument Bernoulli Generating Function with a Power Factor",
+          "value": "Formalizing this classification verifies the exact range of exponents for convexity on the positive real axis, including the endpoint and exclusion of every smaller exponent."
+        },
+        "zh": {
+          "statement": "求使 $t\\mapsto t^\\alpha H(1/t)$ 在 $(0,\\infty)$ 上凸的所有实指数 $\\alpha$。证明\n\n$$\nt\\mapsto t^\\alpha H(1/t)\\text{ 在 }(0,\\infty)\\text{ 上凸}\n\\quad\\Longleftrightarrow\\quad\n\\alpha\\ge 1.\n$$\n\n因此所求最大范围为 $[1,\\infty)$。",
+          "title": "取倒数自变量并乘以幂因子后的伯努利数生成函数的凸性指数范围",
+          "value": "形式化该分类可验证正实数域上凸性的精确指数范围，包括端点成立及所有较小指数被排除。"
+        }
+      }
+    }
+  }
 }
