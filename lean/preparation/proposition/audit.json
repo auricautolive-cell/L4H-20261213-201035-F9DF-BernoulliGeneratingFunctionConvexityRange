@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The domain excludes zero and all negative arguments. The exponent quantifier includes zero, one, and every negative real number.",
+      "clause": "real-exponents-and-positive-domain",
+      "conclusion": "The resulting convexity predicate describes the whole positive real half-line for each exponent and is the left side of the requested classification.",
+      "definitions": "The open upper interval of zero in the real numbers gives the positive real domain in the question. ConvexOn uses the usual convexity inequality with real weights.",
+      "dependencies": "The frozen statement uses the Mathlib notions of real numbers, an open upper interval, and convexity on a set. The source domains are given by the question and the opening lines of its answer.",
+      "hypotheses": "The argument of the function is strictly positive. The exponent is an arbitrary real number with its threshold tested in the conclusion.",
+      "nonvacuity": "The positive real half-line contains the distinct points one and two and their entire segment. For example, their midpoint enters the convexity condition.",
+      "quantifiers": "The outer Lean binder ranges over every real exponent, as specified in the theorem and the manuscript. ConvexOn quantifies convex combinations in the real domain for each fixed exponent.",
+      "scope_and_credit": "This is the third question on page four of the first preprint by Feng Qi and Bai-Ni Guo. They explicitly introduce the real exponent in the theorem that answers it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The substitution and power identity apply throughout the open domain. Values assigned to the total Lean function at zero or negative arguments do not enter convexity on that domain.",
+      "clause": "reciprocal-generating-function",
+      "conclusion": "The resulting quotient is exactly the function supplied to ConvexOn. The numerator and the exponent in the exponential agree with the displayed formula in the theorem.",
+      "definitions": "Substituting the reciprocal into the Bernoulli generating function and multiplying by the original power of the argument reduces the numerator exponent by one. The denominator is the exponential of the reciprocal minus one.",
+      "dependencies": "The generating function is defined on page two. The first display in the theorem gives the reciprocal-argument identity directly, using the positive-base law for real powers.",
+      "hypotheses": "A positive argument makes its reciprocal positive and its real powers well defined in the usual sense. The exponential of that reciprocal is strictly greater than one, so the denominator is positive.",
+      "nonvacuity": "At argument one the denominator is the exponential of one minus one and is positive, giving a finite positive value for every exponent.",
+      "quantifiers": "For every real exponent and each positive argument, the analytic expression used by Lean is the value of the paper’s function at that argument.",
+      "scope_and_credit": "Feng Qi and Bai-Ni Guo give the formula for the function of their third question in the theorem. The Lean expression implements the displayed quotient at every point of the requested interval.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The exponent one is included. The exclusion of smaller exponents covers zero and every negative exponent. The boundary of the argument domain remains open.",
+      "clause": "exact-convexity-range",
+      "conclusion": "The right-to-left implication gives convexity for every exponent at least one. The left-to-right implication excludes every smaller exponent. The entire set of allowed exponents is the closed ray starting at one.",
+      "definitions": "The left side is ordinary convexity of the specified quotient on the positive real half-line. The inequality on the right says that the exponent is at least one, as in the paper.",
+      "dependencies": "The first part of the theorem gives sufficiency. Its proof explicitly records the equivalence on page six after analyzing the sign of the second derivative and covers the excluded exponents.",
+      "hypotheses": "Both implications compare the same function on the same positive real domain. Sufficiency uses the threshold and necessity starts from convexity alone.",
+      "nonvacuity": "The exponent one is a member of the convexity range. The real exponent zero is below the threshold, so the necessary direction makes a substantive exclusion.",
+      "quantifiers": "The classification is a biconditional under the universal quantifier over real exponents. Its forward direction applies to any exponent for which the function is convex.",
+      "scope_and_credit": "The equivalence is Feng Qi and Bai-Ni Guo’s complete answer to their third question in the same preprint. The article’s inflection-point counts and endpoint limits are additional results supporting its analysis.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cdd1a7bbaff94b98dc1c5a330271b3a7d961a7118a32173ee242c6ca4d6c4a87",
+  "repository": "lean4human/L4H-20261213-201035-F9DF-BernoulliGeneratingFunctionConvexityRange",
+  "reviewer_operation": "site-review-eSKFRVKO1rj8_WgU5pAYDDNzH--Bx1ZGC46bALRHO48",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The question on page four asks for the full real exponent range for a single function on the positive real half-line. The generating function on page two and the explicit expression at the start of the first theorem of section three determine that function without further assumptions. The proof on page six gives the threshold in both directions. The frozen manuscript and Lean proposition preserve the real quantifier, open domain, quotient, both implications and included endpoint. The two adjacent inequality questions and the additional conclusions about inflection points and limits have distinct scopes.",
+  "source_digest": "124988be52b6439618cc806e5c292b4adb18cd012afef3f3daf57fc7fcd3232f",
+  "target_id": "proposition"
+}
