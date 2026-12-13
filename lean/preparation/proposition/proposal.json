@@ -1,0 +1,88 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Determine the complete range of real exponents $\\alpha$ for which $t\\mapsto t^\\alpha H(1/t)$ is convex on $(0,\\infty)$.",
+      "id": "real-exponents-and-positive-domain",
+      "lean_fragment": "∀ α : ℝ,\n  ConvexOn ℝ (Set.Ioi (0 : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $H(x)=\\frac{x}{e^x-1}$ for $x>0$. For each $\\alpha\\in\\mathbb{R}$ and $t>0$, the function in the question is\n\n$$\nt^\\alpha H(1/t)=\\frac{t^{\\alpha-1}}{e^{1/t}-1}.\n$$",
+      "id": "reciprocal-generating-function",
+      "lean_fragment": "(fun t : ℝ => Real.rpow t (α - 1) / (Real.exp (1 / t) - 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nt\\mapsto t^\\alpha H(1/t)\\text{ is convex on }(0,\\infty)\n\\quad\\Longleftrightarrow\\quad\n\\alpha\\ge 1.\n$$\n\nThus the largest range is $[1,\\infty)$.",
+      "id": "exact-convexity-range",
+      "lean_fragment": "ConvexOn ℝ (Set.Ioi (0 : ℝ))\n    (fun t : ℝ => Real.rpow t (α - 1) / (Real.exp (1 / t) - 1)) ↔ 1 ≤ α",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-4a1611e2fa385e6b8e8490711206b31283ad69a4",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement captures the exact range by requiring convexity for every real exponent at least one and excluding every smaller real exponent.",
+      "credit": "Feng Qi and Bai-Ni Guo posed the question in the first section of their preprint and proved the full convexity classification in the proof of the first theorem of the third section.",
+      "motivation": "Earlier proofs of exponential inequalities used convexity of particular powers of a function formed from the Bernoulli generating function evaluated at a reciprocal. The authors asked which real exponents give convexity on the positive real axis.",
+      "statement": "Determine the complete range of real exponents $\\alpha$ for which $t\\mapsto t^\\alpha H(1/t)$ is convex on $(0,\\infty)$. Show that\n\n$$\nt\\mapsto t^\\alpha H(1/t)\\text{ is convex on }(0,\\infty)\n\\quad\\Longleftrightarrow\\quad\n\\alpha\\ge 1.\n$$\n\nThus the largest range is $[1,\\infty)$.",
+      "title": "Exact Convexity Range of the Reciprocal-Argument Bernoulli Generating Function with a Power Factor"
+    },
+    "zh": {
+      "contribution": "形式化命题刻画精确的指数范围，要求每个至少为一的实数指数都给出凸函数，并排除所有较小的实数指数。",
+      "credit": "Feng Qi 与 Bai-Ni Guo 在预印本第一节提出第三问，并在同一版本第三节首个定理的证明中给出完整凸性分类。",
+      "motivation": "若干指数不等式的早期证明用到了这样一类函数的凸性，它将取倒数自变量的伯努利数生成函数乘以幂因子。作者据此询问哪些实数指数使函数在整个正实数轴上凸。",
+      "statement": "求使 $t\\mapsto t^\\alpha H(1/t)$ 在 $(0,\\infty)$ 上凸的所有实指数 $\\alpha$。证明\n\n$$\nt\\mapsto t^\\alpha H(1/t)\\text{ 在 }(0,\\infty)\\text{ 上凸}\n\\quad\\Longleftrightarrow\\quad\n\\alpha\\ge 1.\n$$\n\n因此所求最大范围为 $[1,\\infty)$。",
+      "title": "取倒数自变量并乘以幂因子后的伯努利数生成函数的凸性指数范围"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-201035-F9DF-BernoulliGeneratingFunctionConvexityRange",
+  "review_scope": {
+    "boundary_cases": "The interval of arguments excludes zero. The range of exponents includes one, and all real exponents below one are excluded from the convexity range.",
+    "correspondence": {
+      "conclusion": "Convexity holds exactly for exponents at least one, with both directions and the endpoint included in the frozen proposition.",
+      "correspondence": "The theorem’s displayed function is the Lean function evaluated on the open upper interval of zero. The real quantifier, convexity predicate, and biconditional encode the complete answer to the largest-range question.",
+      "definitions": "The generating function on page two is evaluated at the positive reciprocal. The quotient in the first theorem of section three uses a real power and the exponential of that reciprocal.",
+      "hypotheses": "Each exponent can be any real number. The argument of the function ranges over the positive real half-line, so the reciprocal and denominator are defined there.",
+      "reviewer": "site-review-eSKFRVKO1rj8_WgU5pAYDDNzH--Bx1ZGC46bALRHO48",
+      "scope": "The exact correspondence concerns the third question of the first section. The first and second questions in that section ask for uniform exponential inequality parameter ranges. The article also contains additional results on inflection points and limits.",
+      "source_statement": "The last question in the first section of the preprint, on page four, asks for the largest exponent range yielding convexity. Page six states the exact equivalence."
+    },
+    "dependencies": "The frozen goal uses Mathlib real powers, the real exponential, open intervals, and ConvexOn. The cited written proof is by the original authors and the frozen statement is self-contained.",
+    "domains": "Exponents range over the real numbers. Function arguments, reciprocals used in the generating function, and the test points for convexity are positive real numbers.",
+    "nonvacuity": "The domain contains positive segments, and exponent one lies in the claimed range. The quotient at argument one has a positive denominator.",
+    "preparer": "site-publication-4a1611e2fa385e6b8e8490711206b31283ad69a4",
+    "reviewer": "site-review-eSKFRVKO1rj8_WgU5pAYDDNzH--Bx1ZGC46bALRHO48",
+    "source_sha256": "124988be52b6439618cc806e5c292b4adb18cd012afef3f3daf57fc7fcd3232f",
+    "target_digest": "0162cc5ddd3f7d8a69da0ec7f4cbe5809bada0d9749a9fbc2f6c75fbe0642e06"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Feng Qi",
+      "Bai-Ni Guo"
+    ],
+    "locator": "arXiv:2001.02175v1, Section 1, page 4, third question. Theorem 3.1, pages 4–5, and the equivalence at the end of page 6.",
+    "path": "README.md",
+    "prior_credit": "Feng Qi and Bai-Ni Guo posed the third question and proved the full convexity classification in the same version, in the proof of Theorem 3.1.",
+    "revision": "4a1611e2fa385e6b8e8490711206b31283ad69a4",
+    "sha256": "124988be52b6439618cc806e5c292b4adb18cd012afef3f3daf57fc7fcd3232f"
+  },
+  "source_digest": "124988be52b6439618cc806e5c292b4adb18cd012afef3f3daf57fc7fcd3232f",
+  "sources": {
+    "README.md": {
+      "sha256": "124988be52b6439618cc806e5c292b4adb18cd012afef3f3daf57fc7fcd3232f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ α : ℝ,\n  ConvexOn ℝ (Set.Ioi (0 : ℝ))\n    (fun t : ℝ => Real.rpow t (α - 1) / (Real.exp (1 / t) - 1)) ↔ 1 ≤ α\n)\n",
+    "state": "preparing",
+    "target_digest": "0162cc5ddd3f7d8a69da0ec7f4cbe5809bada0d9749a9fbc2f6c75fbe0642e06"
+  },
+  "target_id": "proposition"
+}
