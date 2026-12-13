@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "0162cc5ddd3f7d8a69da0ec7f4cbe5809bada0d9749a9fbc2f6c75fbe0642e06",
-      "source": {
-        "revision": "4a1611e2fa385e6b8e8490711206b31283ad69a4",
-        "path": "README.md",
-        "sha256": "124988be52b6439618cc806e5c292b4adb18cd012afef3f3daf57fc7fcd3232f",
-        "authors": [
-          "Feng Qi",
-          "Bai-Ni Guo"
-        ],
-        "locator": "arXiv:2001.02175v1, Section 1, page 4, third question. Theorem 3.1, pages 4–5, and the equivalence at the end of page 6.",
-        "prior_credit": "Feng Qi and Bai-Ni Guo posed the third question and proved the full convexity classification in the same version, in the proof of Theorem 3.1."
-      },
       "reading": {
         "en": {
           "statement": "Determine the complete range of real exponents $\\alpha$ for which $t\\mapsto t^\\alpha H(1/t)$ is convex on $(0,\\infty)$. Show that\n\n$$\nt\\mapsto t^\\alpha H(1/t)\\text{ is convex on }(0,\\infty)\n\\quad\\Longleftrightarrow\\quad\n\\alpha\\ge 1.\n$$\n\nThus the largest range is $[1,\\infty)$.",
@@ -36,7 +23,44 @@
           "title": "取倒数自变量并乘以幂因子后的伯努利数生成函数的凸性指数范围",
           "value": "形式化该分类可验证正实数域上凸性的精确指数范围，包括端点成立及所有较小指数被排除。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The interval of arguments excludes zero. The range of exponents includes one, and all real exponents below one are excluded from the convexity range.",
+        "correspondence": {
+          "conclusion": "Convexity holds exactly for exponents at least one, with both directions and the endpoint included in the frozen proposition.",
+          "correspondence": "The theorem’s displayed function is the Lean function evaluated on the open upper interval of zero. The real quantifier, convexity predicate, and biconditional encode the complete answer to the largest-range question.",
+          "definitions": "The generating function on page two is evaluated at the positive reciprocal. The quotient in the first theorem of section three uses a real power and the exponential of that reciprocal.",
+          "hypotheses": "Each exponent can be any real number. The argument of the function ranges over the positive real half-line, so the reciprocal and denominator are defined there.",
+          "reviewer": "site-review-eSKFRVKO1rj8_WgU5pAYDDNzH--Bx1ZGC46bALRHO48",
+          "scope": "The exact correspondence concerns the third question of the first section. The first and second questions in that section ask for uniform exponential inequality parameter ranges. The article also contains additional results on inflection points and limits.",
+          "source_statement": "The last question in the first section of the preprint, on page four, asks for the largest exponent range yielding convexity. Page six states the exact equivalence."
+        },
+        "dependencies": "The frozen goal uses Mathlib real powers, the real exponential, open intervals, and ConvexOn. The cited written proof is by the original authors and the frozen statement is self-contained.",
+        "domains": "Exponents range over the real numbers. Function arguments, reciprocals used in the generating function, and the test points for convexity are positive real numbers.",
+        "evidence": {
+          "audit_sha256": "9d7527b0b69700d63da3c64f9ac3bd3db966bc264e889bb81f68c452b8c1e410",
+          "owner_pull_request": 1,
+          "proposal_sha256": "cdd1a7bbaff94b98dc1c5a330271b3a7d961a7118a32173ee242c6ca4d6c4a87"
+        },
+        "nonvacuity": "The domain contains positive segments, and exponent one lies in the claimed range. The quotient at argument one has a positive denominator.",
+        "preparer": "site-publication-4a1611e2fa385e6b8e8490711206b31283ad69a4",
+        "reviewer": "site-review-eSKFRVKO1rj8_WgU5pAYDDNzH--Bx1ZGC46bALRHO48",
+        "source_sha256": "124988be52b6439618cc806e5c292b4adb18cd012afef3f3daf57fc7fcd3232f",
+        "target_digest": "0162cc5ddd3f7d8a69da0ec7f4cbe5809bada0d9749a9fbc2f6c75fbe0642e06"
+      },
+      "source": {
+        "authors": [
+          "Feng Qi",
+          "Bai-Ni Guo"
+        ],
+        "locator": "arXiv:2001.02175v1, Section 1, page 4, third question. Theorem 3.1, pages 4–5, and the equivalence at the end of page 6.",
+        "path": "README.md",
+        "prior_credit": "Feng Qi and Bai-Ni Guo posed the third question and proved the full convexity classification in the same version, in the proof of Theorem 3.1.",
+        "revision": "4a1611e2fa385e6b8e8490711206b31283ad69a4",
+        "sha256": "124988be52b6439618cc806e5c292b4adb18cd012afef3f3daf57fc7fcd3232f"
+      },
+      "state": "ready",
+      "target_digest": "0162cc5ddd3f7d8a69da0ec7f4cbe5809bada0d9749a9fbc2f6c75fbe0642e06"
     }
   }
 }
